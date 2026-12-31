@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Kết nối TikTok | Khám phá muôn nơi</title>
+<link rel="stylesheet" href="style.css">
+<style>
+textarea{display:block;width:100%;min-height:8rem;margin:1.2rem 0;padding:.8rem;font:inherit;color:inherit;background:#fff;border:2px solid var(--phu);border-radius:.3rem;word-break:break-all}
+button{font:inherit;font-weight:700;padding:.7rem 1.3rem;color:#fff;background:var(--lua);border:0;border-radius:.3rem;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--do);outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="dau"><nav class="khung" aria-label="Chính">
+<a class="ten" href="index.html">Khám phá muôn nơi</a>
+<a href="terms.html">Điều khoản</a>
+<a href="privacy.html">Bảo mật</a>
+</nav></header>
+<main><div class="khung van">
+<h1 id="tieude">Kết nối TikTok</h1>
+<p id="loinhan">Trang này nhận kết quả sau khi bạn đăng nhập TikTok. Hãy bắt đầu kết nối từ ứng dụng.</p>
+<div id="ketqua" hidden>
+<label for="diachi">Địa chỉ kết nối</label>
+<textarea id="diachi" readonly></textarea>
+<button id="chep" type="button">Sao chép địa chỉ</button>
+<p id="trangthai" role="status"></p>
+<p>Địa chỉ này chứa mã đăng nhập dùng một lần. Đừng gửi cho người khác.</p>
+</div>
+</div></main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)}, q=new URLSearchParams(location.search);
+  if(q.get('error')){
+    $('tieude').textContent='Chưa kết nối được TikTok';
+    $('loinhan').textContent='TikTok báo: '+(q.get('error_description')||q.get('error'))+'. Hãy quay lại ứng dụng và kết nối lại.';
+  }else if(q.get('code')){
+    $('tieude').textContent='TikTok đã cấp quyền';
+    $('loinhan').textContent='Sao chép địa chỉ bên dưới và dán vào ứng dụng để hoàn tất kết nối.';
+    $('diachi').value=location.href;
+    $('ketqua').hidden=false;
+    $('chep').onclick=function(){
+      var ok=function(){$('trangthai').textContent='Đã sao chép địa chỉ.'};
+      var loi=function(){$('diachi').focus();$('diachi').select();$('trangthai').textContent='Trình duyệt chặn sao chép. Nhấn Ctrl+C để sao chép địa chỉ đã chọn.'};
+      navigator.clipboard?navigator.clipboard.writeText(location.href).then(ok,loi):loi();
+    };
+  }
+})();
+</script>
+</body>
+</html>
